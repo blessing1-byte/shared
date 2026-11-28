@@ -6,7 +6,7 @@ import { AppError } from "../errors/AppError.js";
 
 export function verifyGatewaySecret(
   req: Request,
-  res: Response,
+  _res: Response,
   next: NextFunction,
   GATEWAY_SECRET: unknown,
 ) {

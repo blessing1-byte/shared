@@ -1,10 +1,8 @@
 //sign token - expiration time, secret key, payload.
 //verify token
-import { resolve } from "node:path";
-import { config } from "dotenv";
 import { AppError } from "../errors/AppError.js";
 import jwt from "jsonwebtoken";
-config({ path: resolve(process.cwd(), "../../../.env") });
+// config({ path: resolve(process.cwd(), "../../../.env") });
 function extractSecret(ACCESS_SECRET) {
     const accessSecret = ACCESS_SECRET;
     if (!accessSecret) {

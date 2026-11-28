@@ -7,9 +7,9 @@ import { config } from "dotenv";
 import { AppError } from "../errors/AppError.js";
 import jwt from "jsonwebtoken";
 
-config({ path: resolve(process.cwd(), "../../../.env") });
+// config({ path: resolve(process.cwd(), "../../../.env") });
 
-function extractSecret(ACCESS_SECRET: string) {
+function extractSecret(ACCESS_SECRET: string): string {
   const accessSecret = ACCESS_SECRET;
   if (!accessSecret) {
     throw new AppError(404, "access secret was not set");
