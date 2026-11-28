@@ -1,2 +1,2 @@
 import { Request, Response, NextFunction } from "express";
-export declare function verifyGatewaySecret(req: Request, _res: Response, next: NextFunction, GATEWAY_SECRET: unknown): void;
+export declare function verifyGatewaySecret(GATEWAY_SECRET: string): (req: Request, res: Response, next: NextFunction) => void;
