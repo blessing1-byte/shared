@@ -10,8 +10,8 @@ export async function runMigration(
   const sql = await readFile(FilePath, "utf-8");
 
   if (!sql.trim()) {
-    console.log(`migration file: ${FilePath} is empty `);
+    throw new Error(`migration file: ${FilePath} is empty `);
   }
   await executeQuery(sql);
-  console.log(`Migration successful : ${FilePath}`);
+  // console.log(`Migration successful : ${FilePath}`);
 }

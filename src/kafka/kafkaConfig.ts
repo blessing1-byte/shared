@@ -1,17 +1,13 @@
 import { Kafka, logLevel, type KafkaConfig } from "kafkajs";
 
-export const TOPICS = {
-  TICKET_EVENTS: "ticket.events",
-  USER_EVENTS: "user.events",
-};
-
 export function createKafkaClient(
+  KAFKA_BROKERS: string[],
   clientId: string,
   config: Partial<KafkaConfig> = {},
 ) {
   //turn to array -> trim whitespace -> remove invalid elements
-  const brokers = (process.env.KAFKA_BROKERS || "localhost:9092")
-    .split(",")
+  const brokers = (KAFKA_BROKERS || "localhost:9092")
+    .flatMap((broker) => broker.split(",")) //split is a string fn that will chop the strings into array elements anywhere it finds a comma
     .map((broker) => broker.trim())
     .filter(Boolean);
 

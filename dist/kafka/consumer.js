@@ -1,8 +1,8 @@
-import { createKafkaClient } from "./topics.js";
+import { createKafkaClient } from "./kafkaConfig.js";
 import { logger } from "../logger/logger.js";
-export async function createConsumer(clientId, groupId) {
+export async function createConsumer(KAFKA_BROKER, clientId, groupId) {
     //create client
-    const kafka = createKafkaClient(clientId);
+    const kafka = createKafkaClient(KAFKA_BROKER, clientId);
     const consumer = kafka.consumer({ groupId });
     await consumer.connect();
     logger.info({ groupId }, "kafka consumer connected successfully");
@@ -29,7 +29,7 @@ options) {
         fromBeginning: options?.fromBeginning ?? false,
     });
     logger.info({ topics }, "consumer subscribed successfully");
-    //run consumer
+    //run consumer - JSON DESERIALIZER
     await consumer.run({
         eachMessage: async (payload) => {
             //destructure incoming event

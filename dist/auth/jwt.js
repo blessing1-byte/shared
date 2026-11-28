@@ -5,22 +5,22 @@ import { config } from "dotenv";
 import { AppError } from "../errors/AppError.js";
 import jwt from "jsonwebtoken";
 config({ path: resolve(process.cwd(), "../../../.env") });
-function extractSecret() {
-    const accessSecret = process.env.ACCESS_SECRET;
+function extractSecret(ACCESS_SECRET) {
+    const accessSecret = ACCESS_SECRET;
     if (!accessSecret) {
         throw new AppError(404, "access secret was not set");
     }
     return accessSecret;
 }
-export function signToken(payload) {
-    const expiresIn = process.env.JWT_EXPIRES_IN;
-    return jwt.sign(payload, extractSecret(), {
+export function signToken(payload, ACCESS_SECRET, JWT_EXPIRES_IN) {
+    const expiresIn = JWT_EXPIRES_IN;
+    return jwt.sign(payload, extractSecret(ACCESS_SECRET), {
         expiresIn: expiresIn,
     });
 }
-export function verifyToken(token) {
+export function verifyToken(token, ACCESS_SECRET) {
     const allowedRoles = ["CUSTOMER", "AGENT", "ADMIN"];
-    const decodeToken = jwt.verify(token, extractSecret());
+    const decodeToken = jwt.verify(token, extractSecret(ACCESS_SECRET));
     //if token is not returned as an object or is null or id is not string, or role does not include any from the allowed roles
     if (decodeToken === null ||
         typeof decodeToken !== "object" ||

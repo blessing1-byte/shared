@@ -1,11 +1,14 @@
 import { IHeaders, Producer, RecordMetadata } from "kafkajs";
 import { logger } from "../logger/logger.js";
-import { createKafkaClient } from "./topics.js";
+import { createKafkaClient } from "./kafkaConfig.js";
 //this creates the producer and also publishes the event to kafka
 
 //configure the producer set up using the client id
-export async function createProducer(clientId: string): Promise<Producer> {
-  const kafka = createKafkaClient(clientId);
+export async function createProducer(
+  KAFKA_BROKER: string[],
+  clientId: string,
+): Promise<Producer> {
+  const kafka = createKafkaClient(KAFKA_BROKER, clientId);
 
   const producer = kafka.producer();
 
@@ -39,6 +42,7 @@ export async function publishJson(
   return result;
 }
 
+// JSON SERIALIZER
 export async function publishJsonSafe(
   producer: Producer | null,
   topic: string,

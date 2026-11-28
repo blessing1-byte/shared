@@ -1,13 +1,14 @@
 import { Consumer, EachMessagePayload } from "kafkajs";
-import { createKafkaClient } from "./topics.js";
+import { createKafkaClient } from "./kafkaConfig.js";
 import { logger } from "../logger/logger.js";
 
 export async function createConsumer(
+  KAFKA_BROKER: string[],
   clientId: string,
   groupId: string,
 ): Promise<Consumer> {
   //create client
-  const kafka = createKafkaClient(clientId);
+  const kafka = createKafkaClient(KAFKA_BROKER, clientId);
 
   const consumer = kafka.consumer({ groupId });
 
@@ -50,7 +51,7 @@ export async function runConsumer(
 
   logger.info({ topics }, "consumer subscribed successfully");
 
-  //run consumer
+  //run consumer - JSON DESERIALIZER
   await consumer.run({
     eachMessage: async (payload) => {
       //destructure incoming event

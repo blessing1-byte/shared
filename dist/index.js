@@ -20,7 +20,7 @@ export { requireIdentity } from "./util/requireIdentity.js";
 //kafka
 export { createProducer } from "./kafka/producers.js";
 export { createConsumer } from "./kafka/consumer.js";
-export { TOPICS } from "./kafka/topics.js";
+// export { TOPICS } from "./kafka/kafkaConfig.js";
 export { publishJson, publishJsonSafe } from "./kafka/producers.js";
 //background kafka polling workers
 export { pollOutbox } from "./workers/eventOutbox.workers.js";
