@@ -16,3 +16,4 @@ export { pollOutbox } from "./workers/eventOutbox.workers.js";
 export { runConsumer } from "./kafka/consumer.js";
 export { runMigration } from "./db/migrations/migrationRunner.js";
 export { createPool } from "./db/pool.js";
+export { transferData } from "../src/db/tableMigration.js";

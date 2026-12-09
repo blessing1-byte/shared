@@ -48,3 +48,5 @@ export { runMigration } from "./db/migrations/migrationRunner.js";
 
 //create connection
 export { createPool } from "./db/pool.js";
+
+export { transferData } from "../src/db/tableMigration.js";
